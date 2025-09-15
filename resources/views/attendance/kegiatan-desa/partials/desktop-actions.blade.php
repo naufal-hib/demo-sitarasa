@@ -6,7 +6,7 @@
     <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"
       clip-rule="evenodd" />
   </svg>
-  Buka Absen
+  Buka Presensi
 </x-primary-button>
 @else
 <x-secondary-tag-a href="{{ route('attendance.sessions.form', $kegiatan->currentSession->id) }}">
@@ -15,7 +15,7 @@
     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm0-2a6 6 0 100-12 6 6 0 000 12z"
       clip-rule="evenodd" />
   </svg>
-  Masuk Sesi Absen
+  Masuk Sesi Presensi
 </x-secondary-tag-a>
 <form id="endSessionForm" action="{{ route('attendance.sessions.end', $kegiatan->currentSession->id) }}" method="POST"
   class="inline">
@@ -28,7 +28,7 @@
         d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
         clip-rule="evenodd" />
     </svg>
-    Tutup Absen
+    Tutup Presensi
   </x-danger-button>
 </form>
 <button onclick="openPreviewModal('{{ $kegiatan->currentSession->id }}')"

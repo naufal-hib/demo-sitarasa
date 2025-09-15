@@ -3,170 +3,246 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-  <title>Laporan Absensi</title>
+  <title>Laporan Kehadiran Desa</title>
   <style>
   body {
-    font-family: Arial, sans-serif;
-    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px 30px;
+    color: #2d3436;
+    line-height: 1.6;
+    font-size: 12px;
   }
 
   .header {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ddd;
   }
 
   .header h2 {
-    margin-bottom: 10px;
+    margin: 0 0 5px 0;
+    font-size: 16px;
+    color: #2c3e50;
   }
 
-  .section-header {
-    margin-top: 30px;
-    margin-bottom: 15px;
-    font-size: 18px;
-    font-weight: bold;
-  }
-
-  table {
+  .summary-table {
     width: 100%;
+    margin: 15px 0;
     border-collapse: collapse;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    font-size: 11px;
   }
 
-  th,
-  td {
-    border: 1px solid #000;
+  .summary-table th,
+  .summary-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+  }
+
+  .summary-table th {
+    background-color: #f8f9fa;
+    font-weight: 500;
+  }
+
+  .group-section {
+    margin: 18px 0;
+    page-break-inside: avoid;
+  }
+
+  .group-header {
+    font-size: 12px;
+    margin-bottom: 10px;
+    padding: 6px;
+    background-color: #e3f2fd;
+    border-radius: 4px;
+  }
+
+  .group-title {
+    font-weight: 500;
+  }
+
+  .group-subtitle {
+    font-size: 11px;
+    color: #666;
+    margin-top: 3px;
+  }
+
+  .status-section {
+    margin: 12px 0;
     padding: 8px;
-    text-align: center;
+    border-radius: 4px;
   }
 
-  th {
-    background-color: #f0f0f0;
+  .hadir-section {
+    border: 1px solid #c8e6c9;
+    background-color: #f1f8e9;
+  }
+
+  .izin-section {
+    border: 1px solid #fff3cd;
+    background-color: #fff9e6;
+    margin-top: 15px;
+  }
+
+  .gender-table {
+    width: 100%;
+    margin: 8px 0;
+    border-collapse: collapse;
+  }
+
+  .gender-table th,
+  .gender-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 11px;
+  }
+
+  .gender-table th {
+    background-color: rgba(0, 0, 0, 0.03);
+  }
+
+  .number-col {
+    width: 25px;
+    text-align: center;
   }
 
   .footer {
     margin-top: 30px;
-    text-align: right;
-    font-style: italic;
-  }
-
-  .total-row {
-    font-weight: bold;
-    background-color: #f0f0f0;
-  }
-
-  .group-name {
-    text-align: left;
-  }
-
-  .page-break {
-    page-break-before: always;
+    padding-top: 12px;
+    color: #7f8c8d;
+    font-size: 10px;
+    text-align: center;
+    border-top: 1px solid #eee;
   }
   </style>
 </head>
 
 <body>
   <div class="header">
-    <h2>Absensi {{ $activityName }}</h2>
-    <p><strong>{{ $villageName }}</strong></p>
-    <p>Tanggal: {{ $sessionDate }}</p>
+    <h2>LAPORAN KEHADIRAN {{ strtoupper($activityName) }}</h2>
+    <p style="font-size: 11px;">
+      Desa: {{ $villageName }} |
+      Tanggal: {{ $sessionDate }}<br>
+      Total Hadir: {{ $total_hadir_male + $total_hadir_female }}
+      (L: {{ $total_hadir_male }} | P: {{ $total_hadir_female }}) |
+      Izin: {{ $total_izin }}
+    </p>
   </div>
 
-  <!-- Tabel Kehadiran -->
-  <div class="section-header">Data Kehadiran</div>
-  @if(count($presentGroupData) > 0)
-  <table>
+  <!-- Tabel Summary -->
+  <table class="summary-table">
     <thead>
       <tr>
         <th>Kelompok</th>
-        <th>Laki-laki (L)</th>
-        <th>Perempuan (P)</th>
-        <th>Total</th>
+        <th>L (Hadir)</th>
+        <th>P (Hadir)</th>
+        <th>Total Hadir</th>
+        <th>Izin</th>
       </tr>
     </thead>
     <tbody>
-      @php
-      $totalMalePresent = 0;
-      $totalFemalePresent = 0;
-      $grandTotalPresent = 0;
-      @endphp
-
-      @foreach($presentGroupData as $data)
-      @php
-      $totalMalePresent += $data['male'];
-      $totalFemalePresent += $data['female'];
-      $grandTotalPresent += $data['total'];
-      @endphp
+      @foreach($groupData as $group)
       <tr>
-        <td class="group-name">{{ $data['group'] }}</td>
-        <td>{{ $data['male'] }}</td>
-        <td>{{ $data['female'] }}</td>
-        <td>{{ $data['total'] }}</td>
+        <td>{{ $group['group_name'] }}</td>
+        <td>{{ $group['hadir_male'] }}</td>
+        <td>{{ $group['hadir_female'] }}</td>
+        <td>{{ $group['hadir_male'] + $group['hadir_female'] }}</td>
+        <td>{{ $group['total_izin'] }}</td>
       </tr>
       @endforeach
-
-      <tr class="total-row">
-        <td class="group-name">Total Hadir</td>
-        <td>{{ $totalMalePresent }}</td>
-        <td>{{ $totalFemalePresent }}</td>
-        <td>{{ $grandTotalPresent }}</td>
+      <tr style="background-color: #f8f9fa;">
+        <td><strong>Total</strong></td>
+        <td><strong>{{ $total_hadir_male }}</strong></td>
+        <td><strong>{{ $total_hadir_female }}</strong></td>
+        <td><strong>{{ $total_hadir_male + $total_hadir_female }}</strong></td>
+        <td><strong>{{ $total_izin }}</strong></td>
       </tr>
     </tbody>
   </table>
-  @else
-  <p>Tidak ada data kehadiran</p>
-  @endif
 
-  <!-- Page Break -->
-  <div class="page-break"></div>
+  <!-- Detail Kelompok -->
+  <div class="detail-section">
+    @foreach($groupData as $group)
+    <div class="group-section">
+      <div class="group-header">
+        <div class="group-title">KELOMPOK {{ strtoupper($group['group_name']) }}</div>
+        <div class="group-subtitle">
+          Total Generus: {{ $group['hadir_male'] + $group['hadir_female'] + $group['total_izin'] }} |
+          Hadir: {{ $group['hadir_male'] + $group['hadir_female'] }} (L: {{ $group['hadir_male'] }} | P:
+          {{ $group['hadir_female'] }}) |
+          Izin: {{ $group['total_izin'] }}
+        </div>
+      </div>
 
-  <!-- Tabel Izin -->
-  <div class="section-header">Data Izin</div>
-  @if(count($permittedGroupData) > 0)
-  <table>
-    <thead>
-      <tr>
-        <th>Kelompok</th>
-        <th>Laki-laki (L)</th>
-        <th>Perempuan (P)</th>
-        <th>Total</th>
-      </tr>
-    </thead>
-    <tbody>
-      @php
-      $totalMalePermitted = 0;
-      $totalFemalePermitted = 0;
-      $grandTotalPermitted = 0;
-      @endphp
+      <!-- Hadir -->
+      <div class="status-section hadir-section">
+        <div style="margin-bottom: 8px; font-weight: 500; color: #2e7d32;">Daftar Hadir</div>
 
-      @foreach($permittedGroupData as $data)
-      @php
-      $totalMalePermitted += $data['male'];
-      $totalFemalePermitted += $data['female'];
-      $grandTotalPermitted += $data['total'];
-      @endphp
-      <tr>
-        <td class="group-name">{{ $data['group'] }}</td>
-        <td>{{ $data['male'] }}</td>
-        <td>{{ $data['female'] }}</td>
-        <td>{{ $data['total'] }}</td>
-      </tr>
-      @endforeach
+        @if(count($group['hadir_male_list']) > 0)
+        <table class="gender-table">
+          <thead>
+            <tr>
+              <th colspan="3">Laki-laki</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach($group['hadir_male_list'] as $index => $participant)
+            <tr>
+              <td class="number-col">{{ $index + 1 }}</td>
+              <td>{{ $participant['name'] }}</td>
+              <td>{{ $participant['level'] }}</td>
+            </tr>
+            @endforeach
+          </tbody>
+        </table>
+        @endif
 
-      <tr class="total-row">
-        <td class="group-name">Total Izin</td>
-        <td>{{ $totalMalePermitted }}</td>
-        <td>{{ $totalFemalePermitted }}</td>
-        <td>{{ $grandTotalPermitted }}</td>
-      </tr>
-    </tbody>
-  </table>
-  @else
-  <p>Tidak ada data izin</p>
-  @endif
+        @if(count($group['hadir_female_list']) > 0)
+        <table class="gender-table">
+          <thead>
+            <tr>
+              <th colspan="3">Perempuan</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach($group['hadir_female_list'] as $index => $participant)
+            <tr>
+              <td class="number-col">{{ $index + 1 }}</td>
+              <td>{{ $participant['name'] }}</td>
+              <td>{{ $participant['level'] }}</td>
+            </tr>
+            @endforeach
+          </tbody>
+        </table>
+        @endif
+      </div>
+
+      <!-- Izin -->
+      @if(count($group['izin_list']) > 0)
+      <div class="status-section izin-section">
+        <div style="margin-bottom: 8px; font-weight: 500; color: #d84315;">Daftar Izin</div>
+        <table class="gender-table">
+          <tbody>
+            @foreach($group['izin_list'] as $index => $participant)
+            <tr>
+              <td class="number-col">{{ $index + 1 }}</td>
+              <td>{{ $participant['name'] }}</td>
+              <td>{{ $participant['level'] }}</td>
+              <td>({{ $participant['gender'] == 'L' ? 'Laki-laki' : 'Perempuan' }})</td>
+            </tr>
+            @endforeach
+          </tbody>
+        </table>
+      </div>
+      @endif
+    </div>
+    @endforeach
+  </div>
 
   <div class="footer">
-    <p>Dicetak pada: {{ now()->format('d F Y H:i:s') }}</p>
+    Dicetak pada {{ now()->format('d/m/Y H:i') }} - Sistem Informasi Sukoharjo Utara 1 - Sitarasa.id
   </div>
 </body>
 

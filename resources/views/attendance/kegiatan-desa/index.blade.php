@@ -125,7 +125,7 @@
                 </h3>
                 <div class="mt-2">
                   <p class="text-sm text-gray-500">
-                    Apakah Anda yakin ingin menghapus kegiatan ini? <strong>SEMUA RIWAYAT ABSENSI YANG TERKAIT AKAN
+                    Apakah Anda yakin ingin menghapus kegiatan ini? <strong>SEMUA RIWAYAT PRESENSI YANG TERKAIT AKAN
                       HILANG PERMANEN</strong>.
                     Untuk mengonfirmasi, ketik <span class="font-bold">"YAKIN HAPUS"</span> di bawah ini:
                   </p>
@@ -162,7 +162,7 @@
     <div
       class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white dark:bg-gray-800 transition-colors duration-300">
       <div class="mt-3">
-        <h3 class="text-lg font-medium leading-6 text-gray-900 dark:text-gray-100 mb-4">Buka Sesi Absensi</h3>
+        <h3 class="text-lg font-medium leading-6 text-gray-900 dark:text-gray-100 mb-4">Buka Sesi Presensi</h3>
         <form id="sessionForm" class="space-y-4">
           @csrf
           <input type="hidden" id="activityTypeId" name="activity_type_id">
@@ -202,187 +202,187 @@
 </x-apps>
 
 <script>
-  function confirmDelete(id) {
-    Swal.fire({
-      title: 'Apakah kamu yakin?',
-      text: 'Data ini akan dihapus secara permanen!',
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Ya, hapus!',
-      cancelButtonText: 'Batal'
-    }).then((result) => {
-      if (result.isConfirmed) {
-        document.getElementById('deleteForm' + id).submit();
-      }
-    });
-  }
+function confirmDelete(id) {
+  Swal.fire({
+    title: 'Apakah kamu yakin?',
+    text: 'Data ini akan dihapus secara permanen!',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Ya, hapus!',
+    cancelButtonText: 'Batal'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      document.getElementById('deleteForm' + id).submit();
+    }
+  });
+}
 </script>
 <!-- CONFIRM END SESSION -->
 <script>
-  function confirmEndSession() {
-    Swal.fire({
-      title: 'Apakah Anda yakin?',
-      text: "Anda tidak dapat membatalkan tindakan ini!",
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#d33',
-      cancelButtonColor: '#3085d6',
-      confirmButtonText: 'Ya, tutup sesi!'
-    }).then((result) => {
-      if (result.isConfirmed) {
-        document.getElementById('endSessionForm').submit();
-      }
-    });
-  }
+function confirmEndSession() {
+  Swal.fire({
+    title: 'Apakah Anda yakin?',
+    text: "Anda tidak dapat membatalkan tindakan ini!",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#d33',
+    cancelButtonColor: '#3085d6',
+    confirmButtonText: 'Ya, tutup sesi!'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      document.getElementById('endSessionForm').submit();
+    }
+  });
+}
 </script>
 <!-- SweetAlert untuk notifikasi setelah data berhasil dihapus -->
 @if(session('success'))
 <script>
-  Swal.fire({
-    icon: 'success',
-    title: 'Berhasil',
-    text: "{{ session('success') }}",
-    confirmButtonText: 'OK'
-  });
+Swal.fire({
+  icon: 'success',
+  title: 'Berhasil',
+  text: "{{ session('success') }}",
+  confirmButtonText: 'OK'
+});
 </script>
 @endif
 
 
 <script>
-  function openSessionModal(activityTypeId) {
-    const modal = document.getElementById('sessionModal');
-    const form = document.getElementById('sessionForm');
-    const activityTypeInput = document.getElementById('activityTypeId');
+function openSessionModal(activityTypeId) {
+  const modal = document.getElementById('sessionModal');
+  const form = document.getElementById('sessionForm');
+  const activityTypeInput = document.getElementById('activityTypeId');
 
-    // Buat fungsi untuk mendapatkan waktu dalam format yang benar
-    function getJakartaTime(addHours = 0) {
-      const now = new Date();
-      // Tambahkan offset untuk Asia/Jakarta (UTC+7)
-      now.setHours(now.getHours() + 7);
-      if (addHours) {
-        now.setHours(now.getHours() + addHours);
-      }
-      // Format: YYYY-MM-DDTHH:mm
-      return now.getUTCFullYear() + '-' +
-        String(now.getUTCMonth() + 1).padStart(2, '0') + '-' +
-        String(now.getUTCDate()).padStart(2, '0') + 'T' +
-        String(now.getUTCHours()).padStart(2, '0') + ':' +
-        String(now.getUTCMinutes()).padStart(2, '0');
+  // Buat fungsi untuk mendapatkan waktu dalam format yang benar
+  function getJakartaTime(addHours = 0) {
+    const now = new Date();
+    // Tambahkan offset untuk Asia/Jakarta (UTC+7)
+    now.setHours(now.getHours() + 7);
+    if (addHours) {
+      now.setHours(now.getHours() + addHours);
     }
-
-    // Set nilai default
-    document.getElementById('start_time').value = getJakartaTime();
-    document.getElementById('end_time').value = getJakartaTime(2); // 2 jam kemudian
-
-    activityTypeInput.value = activityTypeId;
-    modal.classList.remove('hidden');
+    // Format: YYYY-MM-DDTHH:mm
+    return now.getUTCFullYear() + '-' +
+      String(now.getUTCMonth() + 1).padStart(2, '0') + '-' +
+      String(now.getUTCDate()).padStart(2, '0') + 'T' +
+      String(now.getUTCHours()).padStart(2, '0') + ':' +
+      String(now.getUTCMinutes()).padStart(2, '0');
   }
 
-  function closeSessionModal() {
-    const modal = document.getElementById('sessionModal');
-    modal.classList.add('hidden');
-  }
+  // Set nilai default
+  document.getElementById('start_time').value = getJakartaTime();
+  document.getElementById('end_time').value = getJakartaTime(2); // 2 jam kemudian
 
-  // Auto-check session status every minute
-  function checkSessionStatus(sessionId) {
-    fetch(`/attendance/check-session-status/${sessionId}`)
-      .then(response => response.json())
-      .then(data => {
-        if (!data.is_active) {
-          window.location.reload();
-        }
-      });
-  }
+  activityTypeInput.value = activityTypeId;
+  modal.classList.remove('hidden');
+}
 
-  document.getElementById('sessionForm').addEventListener('submit', function(e) {
-    e.preventDefault();
+function closeSessionModal() {
+  const modal = document.getElementById('sessionModal');
+  modal.classList.add('hidden');
+}
 
-    const activityTypeId = document.getElementById('activityTypeId').value;
-    const formData = new FormData(this);
+// Auto-check session status every minute
+function checkSessionStatus(sessionId) {
+  fetch(`/attendance/check-session-status/${sessionId}`)
+    .then(response => response.json())
+    .then(data => {
+      if (!data.is_active) {
+        window.location.reload();
+      }
+    });
+}
 
-    fetch(`/attendance/sessions/${activityTypeId}/start`, {
-        method: 'POST',
-        body: formData,
-        headers: {
-          'X-Requested-With': 'XMLHttpRequest',
-          'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-        }
-      })
-      .then(response => response.json())
-      .then(data => {
-        if (data.success) {
-          // SweetAlert untuk notifikasi sukses
-          Swal.fire({
-            icon: 'success',
-            title: 'Sukses!',
-            text: data.message,
-          }).then(() => {
-            window.location.reload(); // Refresh halaman saat ini
-          });
-        } else {
-          // SweetAlert untuk notifikasi error
-          Swal.fire({
-            icon: 'error',
-            title: 'Error',
-            text: data.message,
-          });
-        }
-      })
-      .catch(error => {
-        console.error('Error:', error);
-        // SweetAlert untuk menangani kesalahan
+document.getElementById('sessionForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const activityTypeId = document.getElementById('activityTypeId').value;
+  const formData = new FormData(this);
+
+  fetch(`/attendance/sessions/${activityTypeId}/start`, {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest',
+        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+      }
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        // SweetAlert untuk notifikasi sukses
+        Swal.fire({
+          icon: 'success',
+          title: 'Sukses!',
+          text: data.message,
+        }).then(() => {
+          window.location.reload(); // Refresh halaman saat ini
+        });
+      } else {
+        // SweetAlert untuk notifikasi error
         Swal.fire({
           icon: 'error',
           title: 'Error',
-          text: 'Terjadi kesalahan saat membuka sesi',
+          text: data.message,
         });
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      // SweetAlert untuk menangani kesalahan
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'Terjadi kesalahan saat membuka sesi',
       });
-  });
+    });
+});
 
-  // Inisialisasi pengecekan status
-  const container = document.getElementById('attendance-container');
-  const hasActiveSession = container.dataset.hasActiveSession === 'true';
-  const sessionId = container.dataset.sessionId;
+// Inisialisasi pengecekan status
+const container = document.getElementById('attendance-container');
+const hasActiveSession = container.dataset.hasActiveSession === 'true';
+const sessionId = container.dataset.sessionId;
 
-  if (hasActiveSession && sessionId) {
-    setInterval(function() {
-      checkSessionStatus(sessionId);
-    }, 60000); // Cek setiap 1 menit
-  }
+if (hasActiveSession && sessionId) {
+  setInterval(function() {
+    checkSessionStatus(sessionId);
+  }, 60000); // Cek setiap 1 menit
+}
 </script>
 
 <script>
-  function openDeleteModal(kegiatanId) {
-    const modal = document.getElementById('deleteConfirmModal');
-    const deleteForm = document.getElementById('deleteForm');
-    const confirmInput = document.getElementById('deleteConfirmInput');
-    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+function openDeleteModal(kegiatanId) {
+  const modal = document.getElementById('deleteConfirmModal');
+  const deleteForm = document.getElementById('deleteForm');
+  const confirmInput = document.getElementById('deleteConfirmInput');
+  const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
 
-    // Reset input and button
-    confirmInput.value = '';
-    confirmDeleteBtn.disabled = true;
-    confirmDeleteBtn.classList.add('opacity-50', 'cursor-not-allowed');
+  // Reset input and button
+  confirmInput.value = '';
+  confirmDeleteBtn.disabled = true;
+  confirmDeleteBtn.classList.add('opacity-50', 'cursor-not-allowed');
 
-    // Set form action
-    deleteForm.action = `/attendance/kegiatan-desa/${kegiatanId}`;
+  // Set form action
+  deleteForm.action = `/attendance/kegiatan-desa/${kegiatanId}`;
 
-    modal.classList.remove('hidden');
+  modal.classList.remove('hidden');
 
-    confirmInput.addEventListener('input', function() {
-      if (this.value === 'YAKIN HAPUS') {
-        confirmDeleteBtn.disabled = false;
-        confirmDeleteBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-      } else {
-        confirmDeleteBtn.disabled = true;
-        confirmDeleteBtn.classList.add('opacity-50', 'cursor-not-allowed');
-      }
-    });
-  }
+  confirmInput.addEventListener('input', function() {
+    if (this.value === 'YAKIN HAPUS') {
+      confirmDeleteBtn.disabled = false;
+      confirmDeleteBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+    } else {
+      confirmDeleteBtn.disabled = true;
+      confirmDeleteBtn.classList.add('opacity-50', 'cursor-not-allowed');
+    }
+  });
+}
 
-  function closeDeleteModal() {
-    const modal = document.getElementById('deleteConfirmModal');
-    modal.classList.add('hidden');
-  }
+function closeDeleteModal() {
+  const modal = document.getElementById('deleteConfirmModal');
+  modal.classList.add('hidden');
+}
 </script>

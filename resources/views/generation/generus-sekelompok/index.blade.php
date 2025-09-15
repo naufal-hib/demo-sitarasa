@@ -151,7 +151,7 @@
           @endforeach
 
           <div class="p-4">
-            {{ $generations->links() }}
+            {{ $generations->appends(request()->except('page'))->links() }}
           </div>
         </div>
 
@@ -219,7 +219,7 @@
 
           <nav class="md:flex-row justify-between items-start md:items-center space-y-3 md:space-y-0 p-4"
             aria-label="Table navigation">
-            {{ $generations->links() }}
+            {{ $generations->appends(request()->except('page'))->links() }}
           </nav>
         </div>
       </div>

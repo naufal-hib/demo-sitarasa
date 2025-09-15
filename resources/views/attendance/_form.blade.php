@@ -1,7 +1,7 @@
 <x-apps>
   <x-slot name="header">
     <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-      Absensi {{ $session->activityType->name }}
+      Presensi {{ $session->activityType->name }}
     </h2>
   </x-slot>
 
@@ -147,43 +147,43 @@
 </x-apps>
 
 <script>
-  // Fungsi untuk menangani absensi (digunakan oleh kedua metode)
-  function handleAttendance(nig, status = 'hadir') { // Tambahkan parameter status dengan default 'hadir'
-    const submitButton = document.querySelector('button[type="submit"]');
+// Fungsi untuk menangani absensi (digunakan oleh kedua metode)
+function handleAttendance(nig, status = 'hadir') { // Tambahkan parameter status dengan default 'hadir'
+  const submitButton = document.querySelector('button[type="submit"]');
 
-    // Disable submit button
-    submitButton.disabled = true;
+  // Disable submit button
+  submitButton.disabled = true;
 
-    // Get CSRF token
-    const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+  // Get CSRF token
+  const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
-    fetch(`{{ route('attendance.sessions.record', $session->id) }}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'X-CSRF-TOKEN': token
-        },
-        body: JSON.stringify({
-          nig: nig,
-          status: status // Tambahkan status ke body request
-        })
+  fetch(`{{ route('attendance.sessions.record', $session->id) }}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'X-CSRF-TOKEN': token
+      },
+      body: JSON.stringify({
+        nig: nig,
+        status: status // Tambahkan status ke body request
       })
-      .then(response => response.json())
-      .then(data => {
-        if (data.success) {
-          // Clear form dan error message jika ada
-          const nigInput = document.getElementById('nig');
-          if (nigInput) {
-            nigInput.value = '';
-          }
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        // Clear form dan error message jika ada
+        const nigInput = document.getElementById('nig');
+        if (nigInput) {
+          nigInput.value = '';
+        }
 
-          // Add new row to table
-          const table = document.querySelector('#attendanceTable tbody');
-          const newRow = table.insertRow(0);
+        // Add new row to table
+        const table = document.querySelector('#attendanceTable tbody');
+        const newRow = table.insertRow(0);
 
-          // Update table row to include status
-          newRow.innerHTML = `
+        // Update table row to include status
+        newRow.innerHTML = `
                 <td class="px-6 py-4 whitespace-nowrap text-sm">
                     ${table.rows.length}
                 </td>
@@ -198,113 +198,113 @@
                 </td>
             `;
 
-          // Show success message with SweetAlert and reload page
-          Swal.fire({
-            icon: 'success',
-            title: data.message,
-            showConfirmButton: false,
-            timer: 2000
-          }).then(() => {
-            window.location.reload();
-          });
+        // Show success message with SweetAlert and reload page
+        Swal.fire({
+          icon: 'success',
+          title: data.message,
+          showConfirmButton: false,
+          timer: 2000
+        }).then(() => {
+          window.location.reload();
+        });
 
-        } else {
-          // Show error message with SweetAlert
-          Swal.fire({
-            icon: 'error',
-            title: data.message,
-            showConfirmButton: false,
-            timer: 2000
-          });
-        }
-      })
-      .catch(error => {
-        // Show error message with SweetAlert for general errors
+      } else {
+        // Show error message with SweetAlert
         Swal.fire({
           icon: 'error',
-          title: 'Error',
-          text: 'Terjadi kesalahan. Silakan coba lagi.',
+          title: data.message,
           showConfirmButton: false,
-          timer: 3000
+          timer: 2000
         });
-        console.error('Error:', error);
-      })
-      .finally(() => {
-        // Re-enable submit button
-        submitButton.disabled = false;
+      }
+    })
+    .catch(error => {
+      // Show error message with SweetAlert for general errors
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'Terjadi kesalahan. Silakan coba lagi.',
+        showConfirmButton: false,
+        timer: 3000
       });
-  }
+      console.error('Error:', error);
+    })
+    .finally(() => {
+      // Re-enable submit button
+      submitButton.disabled = false;
+    });
+}
 
-  // Event listener untuk form manual
-  document.getElementById('attendanceForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const nig = document.getElementById('nig').value;
-    handleAttendance(nig, 'hadir'); // Tambahkan status 'hadir'
-  });
+// Event listener untuk form manual
+document.getElementById('attendanceForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const nig = document.getElementById('nig').value;
+  handleAttendance(nig, 'hadir'); // Tambahkan status 'hadir'
+});
 
-  // Konfigurasi dan inisialisasi QR Scanner
-  const qrConfig = {
-    fps: 10,
-    qrbox: {
-      width: 250,
-      height: 250
-    },
-    rememberLastUsedCamera: true,
-    supportedScanTypes: [Html5QrcodeScanType.SCAN_TYPE_CAMERA]
-  };
+// Konfigurasi dan inisialisasi QR Scanner
+const qrConfig = {
+  fps: 10,
+  qrbox: {
+    width: 250,
+    height: 250
+  },
+  rememberLastUsedCamera: true,
+  supportedScanTypes: [Html5QrcodeScanType.SCAN_TYPE_CAMERA]
+};
 
-  // Fungsi callback untuk QR scan
-  function onScanSuccess(decodedText, decodedResult) {
-    // Handle the scanned NIG with status 'hadir'
-    handleAttendance(decodedText, 'hadir');
+// Fungsi callback untuk QR scan
+function onScanSuccess(decodedText, decodedResult) {
+  // Handle the scanned NIG with status 'hadir'
+  handleAttendance(decodedText, 'hadir');
 
-    // Pause scanner sebentar untuk menghindari multiple scans
-    html5QrcodeScanner.pause(true);
+  // Pause scanner sebentar untuk menghindari multiple scans
+  html5QrcodeScanner.pause(true);
 
-    // Resume scanner setelah 3 detik
-    setTimeout(() => {
-      html5QrcodeScanner.resume();
-    }, 3000);
-  }
+  // Resume scanner setelah 3 detik
+  setTimeout(() => {
+    html5QrcodeScanner.resume();
+  }, 3000);
+}
 
-  // Inisialisasi QR Scanner
-  const html5QrcodeScanner = new Html5QrcodeScanner(
-    "reader",
-    qrConfig,
-    /* verbose= */
-    false
-  );
+// Inisialisasi QR Scanner
+const html5QrcodeScanner = new Html5QrcodeScanner(
+  "reader",
+  qrConfig,
+  /* verbose= */
+  false
+);
 
-  // Render QR Scanner
-  html5QrcodeScanner.render(onScanSuccess);
+// Render QR Scanner
+html5QrcodeScanner.render(onScanSuccess);
 </script>
 
 <script>
-  // Fungsi untuk mencari data generasi
-  let searchTimeout;
-  const searchInput = document.getElementById('searchInput');
-  const searchResults = document.getElementById('searchResults');
+// Fungsi untuk mencari data generasi
+let searchTimeout;
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
 
-  // Tambahkan fungsi untuk mendapatkan session ID dari URL atau data attribute
-  function getSessionId() {
-    // You can store the session ID in a data attribute in your HTML
-    return document.querySelector('[data-session-id]').dataset.sessionId;
+// Tambahkan fungsi untuk mendapatkan session ID dari URL atau data attribute
+function getSessionId() {
+  // You can store the session ID in a data attribute in your HTML
+  return document.querySelector('[data-session-id]').dataset.sessionId;
+}
+
+function getBaseUrl() {
+  return window.location.origin;
+}
+
+searchInput.addEventListener('input', function(e) {
+  clearTimeout(searchTimeout);
+  const searchTerm = e.target.value;
+
+  if (!searchTerm) {
+    searchResults.innerHTML = '';
+    return;
   }
 
-  function getBaseUrl() {
-    return window.location.origin;
-  }
-
-  searchInput.addEventListener('input', function(e) {
-    clearTimeout(searchTimeout);
-    const searchTerm = e.target.value;
-
-    if (!searchTerm) {
-      searchResults.innerHTML = '';
-      return;
-    }
-
-    searchResults.innerHTML = `
+  searchResults.innerHTML = `
         <tr>
             <td colspan="4" class="px-6 py-4 text-center">
                 Mencari data...
@@ -312,60 +312,60 @@
         </tr>
     `;
 
-    searchTimeout = setTimeout(() => {
-      if (searchTerm.length >= 2) {
-        fetchGenerations(searchTerm);
+  searchTimeout = setTimeout(() => {
+    if (searchTerm.length >= 2) {
+      fetchGenerations(searchTerm);
+    }
+  }, 300);
+});
+
+function fetchGenerations(searchTerm) {
+  const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+  const baseUrl = getBaseUrl();
+  const url = `${baseUrl}/api/generations/search?term=${encodeURIComponent(searchTerm)}`;
+
+  fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'X-CSRF-TOKEN': token,
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      credentials: 'same-origin'
+    })
+    .then(response => {
+      if (!response.ok) {
+        return response.text().then(text => {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        });
       }
-    }, 300);
-  });
+      return response.json();
+    })
+    .then(response => {
+      searchResults.innerHTML = '';
 
-  function fetchGenerations(searchTerm) {
-    const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-    const baseUrl = getBaseUrl();
-    const url = `${baseUrl}/api/generations/search?term=${encodeURIComponent(searchTerm)}`;
+      if (!response.success) {
+        throw new Error(response.message || 'Terjadi kesalahan');
+      }
 
-    fetch(url, {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json',
-          'X-CSRF-TOKEN': token,
-          'X-Requested-With': 'XMLHttpRequest'
-        },
-        credentials: 'same-origin'
-      })
-      .then(response => {
-        if (!response.ok) {
-          return response.text().then(text => {
-            throw new Error(`HTTP error! status: ${response.status}`);
-          });
-        }
-        return response.json();
-      })
-      .then(response => {
-        searchResults.innerHTML = '';
+      const generations = response.data;
 
-        if (!response.success) {
-          throw new Error(response.message || 'Terjadi kesalahan');
-        }
-
-        const generations = response.data;
-
-        if (generations.length === 0) {
-          searchResults.innerHTML = `
+      if (generations.length === 0) {
+        searchResults.innerHTML = `
                 <tr>
                     <td colspan="4" class="px-6 py-4 text-center">
                         Tidak ada data yang ditemukan
                     </td>
                 </tr>
             `;
-          return;
-        }
+        return;
+      }
 
-        generations.forEach(generation => {
-          const row = document.createElement('tr');
-          row.className = 'bg-white border-b dark:bg-gray-800 dark:border-gray-700';
-          row.innerHTML = `
+      generations.forEach(generation => {
+        const row = document.createElement('tr');
+        row.className = 'bg-white border-b dark:bg-gray-800 dark:border-gray-700';
+        row.innerHTML = `
                 <td class="px-6 py-4">${generation.name || '-'}</td>
                 <td class="px-6 py-4">${generation.group?.name || '-'}</td>
                 <td class="px-6 py-4">${generation.village?.name || '-'}</td>
@@ -384,11 +384,11 @@
                     </button>
                 </td>
             `;
-          searchResults.appendChild(row);
-        });
-      })
-      .catch(error => {
-        searchResults.innerHTML = `
+        searchResults.appendChild(row);
+      });
+    })
+    .catch(error => {
+      searchResults.innerHTML = `
             <tr>
                 <td colspan="4" class="px-6 py-4 text-center text-red-500">
                     Terjadi kesalahan saat mencari data: ${error.message}
@@ -396,67 +396,67 @@
             </tr>
         `;
 
-        Swal.fire({
-          icon: 'error',
-          title: 'Error',
-          text: `Terjadi kesalahan saat mencari data: ${error.message}`,
-          showConfirmButton: false,
-          timer: 3000
-        });
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: `Terjadi kesalahan saat mencari data: ${error.message}`,
+        showConfirmButton: false,
+        timer: 3000
       });
-  }
+    });
+}
 
-  function handleAttendanceFromSearch(nig, status) {
-    handleAttendance(nig, status);
+function handleAttendanceFromSearch(nig, status) {
+  handleAttendance(nig, status);
 
-    const modal = document.getElementById('searchModal');
-    const modalInstance = flowbite.Modal.getInstance(modal);
-    modalInstance.hide();
+  const modal = document.getElementById('searchModal');
+  const modalInstance = flowbite.Modal.getInstance(modal);
+  modalInstance.hide();
 
-    searchInput.value = '';
-    searchResults.innerHTML = '';
-  }
+  searchInput.value = '';
+  searchResults.innerHTML = '';
+}
 
-  function handleAttendance(nig, status) {
-    const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-    const baseUrl = getBaseUrl();
-    const sessionId = getSessionId(); // Get the session ID
+function handleAttendance(nig, status) {
+  const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+  const baseUrl = getBaseUrl();
+  const sessionId = getSessionId(); // Get the session ID
 
-    // Use the correct route structure
-    fetch(`${baseUrl}/attendance/sessions/${sessionId}/record`, {
-        method: 'POST',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json',
-          'X-CSRF-TOKEN': token
-        },
-        body: JSON.stringify({
-          nig: nig,
-          status: status
-        })
+  // Use the correct route structure
+  fetch(`${baseUrl}/attendance/sessions/${sessionId}/record`, {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'X-CSRF-TOKEN': token
+      },
+      body: JSON.stringify({
+        nig: nig,
+        status: status
       })
-      .then(response => response.json())
-      .then(response => {
-        if (response.success) {
-          Swal.fire({
-            icon: 'success',
-            title: 'Sukses',
-            text: response.message,
-            showConfirmButton: false,
-            timer: 1500
-          });
-        } else {
-          throw new Error(response.message);
-        }
-      })
-      .catch(error => {
+    })
+    .then(response => response.json())
+    .then(response => {
+      if (response.success) {
         Swal.fire({
-          icon: 'error',
-          title: 'Error',
-          text: error.message,
+          icon: 'success',
+          title: 'Sukses',
+          text: response.message,
           showConfirmButton: false,
-          timer: 3000
+          timer: 1500
         });
+      } else {
+        throw new Error(response.message);
+      }
+    })
+    .catch(error => {
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: error.message,
+        showConfirmButton: false,
+        timer: 3000
       });
-  }
+    });
+}
 </script>

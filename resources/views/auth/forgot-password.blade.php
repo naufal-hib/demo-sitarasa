@@ -1,31 +1,51 @@
 <x-guest-layout>
-  <div class="flex-1 flex items-center justify-center p-6 sm:p-12 lg:p-20 bg-white dark:bg-gray-800">
-    <div
-      class="w-full max-w-md space-y-8 border border-gray-300 dark:border-gray-600 rounded-lg p-6 bg-white dark:bg-gray-900 shadow-lg">
-      <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
-      </div>
+  <div class="cosmic-card">
+    <div class="flex flex-col items-center mb-6">
+      <h2 class="text-2xl font-bold mb-2" style="color: var(--text-color);">
+        {{ __('Lupa Password?') }}
+      </h2>
+
+      <p class="text-sm text-center mb-6" style="color: var(--text-secondary);">
+        {{ __('Tidak masalah. Beri tahu kami alamat email Anda dan kami akan mengirimkan tautan reset password yang memungkinkan Anda memilih yang baru.') }}
+      </p>
 
       <!-- Session Status -->
       <x-auth-session-status class="mb-4" :status="session('status')" />
-
-      <form method="POST" action="{{ route('password.email') }}">
-        @csrf
-
-        <!-- Email Address -->
-        <div>
-          <x-input-label for="email" :value="__('Email')" />
-          <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required
-            autofocus />
-          <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-          <x-primary-button>
-            {{ __('Email Password Reset Link') }}
-          </x-primary-button>
-        </div>
-      </form>
     </div>
+
+    <form method="POST" action="{{ route('password.email') }}" class="space-y-4">
+      @csrf
+
+      <!-- Email Address -->
+      <div class="mb-4">
+        <label for="email" class="block text-sm font-medium mb-1" style="color: var(--text-color)">
+          {{ __('Email') }}
+        </label>
+
+        <input id="email" type="email" name="email" value="{{ old('email') }}"
+          style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(0, 0, 0, 0.15); color: var(--text-color);"
+          class="cosmic-theme day-mode:border-gray-300 w-full rounded-md px-4 py-2 focus:ring-2 focus:ring-opacity-50 focus:border-primary-500 focus:ring-primary-500"
+          required autofocus />
+
+        <x-input-error :messages="$errors->get('email')" class="mt-2" />
+      </div>
+
+      <div class="pt-2">
+        <button type="submit" style="background: var(--accent-gradient); color: white;"
+          class="w-full rounded-md py-3 px-4 font-medium transition-transform transform hover:scale-[1.02] relative overflow-hidden">
+          <div class="relative z-10">
+            {{ __('KIRIM TAUTAN RESET PASSWORD') }}
+          </div>
+          <div class="btn-particles absolute inset-0 pointer-events-none"></div>
+        </button>
+      </div>
+
+      <div class="text-center mt-6">
+        <a href="{{ route('login') }}" style="color: var(--accent-color);"
+          class="text-sm hover:underline transition-colors duration-200">
+          {{ __('Kembali ke halaman login') }}
+        </a>
+      </div>
+    </form>
   </div>
 </x-guest-layout>

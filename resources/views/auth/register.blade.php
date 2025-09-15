@@ -1,178 +1,499 @@
 <x-guest-layout>
-
-  <div class="flex-1 flex items-center justify-center p-6 sm:p-12 lg:p-20 bg-white dark:bg-gray-800">
-    <div class="w-full max-w-md space-y-8">
-      <!-- Session Status -->
-
-      <div class="text-center lg:text-left">
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-          Sign Up
-        </h1>
-        <p class="text-gray-600 dark:text-gray-400 mb-8">
-          Selamat datang di Aplikasi Sitara<br>
-          <small>(Sistem Informasi Sukoharjo Utara 1)</small>
-        </p>
+  <div class="cosmic-card">
+    <div class="login-header">
+      <div class="planet-icon">
+        <div class="planet-circle"></div>
+        <div class="planet-ring"></div>
+        <div class="mini-moon"></div>
       </div>
-      <form method="POST" action="{{ route('register') }}">
-        @csrf
+      <h1 class="login-title">Sitarasa</h1>
+      <p class="login-subtitle">Sistem Informasi • Sukoharjo Utara 1</p>
+      <span class="version-tag">versi 2.1</span>
+    </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Name -->
-          <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required
-              autofocus autocomplete="name" placeholder="Nama Lengkap" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
-          </div>
+    <form method="POST" action="{{ route('register') }}">
+      @csrf
 
-          <!-- Username -->
-          <div>
-            <x-input-label for="username" :value="__('Username')" />
-            <x-text-input id="username" class="block mt-1 w-full" type="text" name="username" :value="old('username')"
-              required autocomplete="username" placeholder="Username" />
-            <x-input-error :messages="$errors->get('username')" class="mt-2" />
-          </div>
+      <div class="form-row">
+        <div class="form-group">
+          <input id="name" type="text" class="form-input {{ $errors->has('name') ? 'error' : '' }}" name="name"
+            value="{{ old('name') }}" required autofocus>
+          <label for="name" class="form-label">Nama Lengkap</label>
+          <div class="input-hologram"></div>
+          @error('name')
+          <div class="error-message">{{ $message }}</div>
+          @enderror
         </div>
 
-        <!-- Email Address -->
-        <div class="mt-4">
-          <x-input-label for="email" :value="__('Email')" />
-          <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required
-            autocomplete="username" placeholder="Name@mail.com" />
-          <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="form-group">
+          <input id="username" type="text" class="form-input {{ $errors->has('username') ? 'error' : '' }}"
+            name="username" value="{{ old('username') }}" required>
+          <label for="username" class="form-label">Username</label>
+          <div class="input-hologram"></div>
+          @error('username')
+          <div class="error-message">{{ $message }}</div>
+          @enderror
+        </div>
+      </div>
+
+      <div class="form-group">
+        <input id="email" type="email" class="form-input {{ $errors->has('email') ? 'error' : '' }}" name="email"
+          value="{{ old('email') }}" required>
+        <label for="email" class="form-label">Alamat Email</label>
+        <div class="input-hologram"></div>
+        @error('email')
+        <div class="error-message">{{ $message }}</div>
+        @enderror
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <input id="password" type="password" class="form-input {{ $errors->has('password') ? 'error' : '' }}"
+            name="password" required>
+          <label for="password" class="form-label">Kata Sandi</label>
+          <div class="input-hologram"></div>
+          @error('password')
+          <div class="error-message">{{ $message }}</div>
+          @enderror
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-          <!-- Password -->
-          <div>
-            <x-input-label for="password" :value="__('Password')" />
+        <div class="form-group">
+          <input id="password_confirmation" type="password" class="form-input" name="password_confirmation" required>
+          <label for="password_confirmation" class="form-label">Konfirmasi Kata Sandi</label>
+          <div class="input-hologram"></div>
+        </div>
+      </div>
 
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required
-              autocomplete="new-password" placeholder="••••••••" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-          </div>
-
-          <!-- Confirm Password -->
-          <div>
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full" type="password"
-              name="password_confirmation" required autocomplete="new-password" placeholder="••••••••" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-          </div>
+      <div class="form-row">
+        <div class="form-group">
+          <select id="village_id" name="village_id" class="form-input {{ $errors->has('village_id') ? 'error' : '' }}"
+            required>
+            <option value="">Pilih Desa</option>
+            @foreach($villages as $village)
+            <option value="{{ $village->id }}" {{ old('village_id') == $village->id ? 'selected' : '' }}>
+              {{ $village->village }}
+            </option>
+            @endforeach
+          </select>
+          <label for="village_id" class="form-label">Desa</label>
+          <div class="input-hologram"></div>
+          @error('village_id')
+          <div class="error-message">{{ $message }}</div>
+          @enderror
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-          <div>
-            <x-input-label for="village_id" :value="__('Asal Desa')" class="mb-1" />
-            <select name="village_id" id="village_id"
-              class="{{ $errors->has('village_id') ? 'border-red-600' : 'border-gray-300' }}  w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-primary-500 dark:focus:border-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 rounded-md shadow-sm placeholder:text-xs"
-              required>
-              <option value="">Pilih Desa</option>
-              @foreach($villages as $village)
-              <option value="{{ $village->id }}">{{ $village->village }}</option>
-              @endforeach
-            </select>
-            @error('village_id')
-            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-            @enderror
-          </div>
-
-          <div>
-            <x-input-label for="group_id" :value="__('Asal Kelompok')" class="mb-1" />
-            <select name="group_id" id="group_id"
-              class="{{ $errors->has('group_id') ? 'border-red-600' : 'border-gray-300' }} w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-primary-500 dark:focus:border-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 rounded-md shadow-sm placeholder:text-xs"
-              required>
-              <option value="">Pilih Kelompok</option>
-            </select>
-            @error('group_id')
-            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-            @enderror
-          </div>
+        <div class="form-group">
+          <select id="group_id" name="group_id" class="form-input {{ $errors->has('group_id') ? 'error' : '' }}"
+            required>
+            <option value="">Pilih Kelompok</option>
+          </select>
+          <label for="group_id" class="form-label">Kelompok</label>
+          <div class="input-hologram"></div>
+          @error('group_id')
+          <div class="error-message">{{ $message }}</div>
+          @enderror
         </div>
+      </div>
 
-        <div class="mt-4">
-          <label for="token" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Token <span
-              class="inline-block relative group ml-1 cursor-pointer">
-              <!-- Ikon informasi lingkaran -->
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0 0V8m0 4h.01" />
-              </svg>
-              <!-- Tooltip -->
-              <span
-                class="absolute left-full transform translate-x-2 -bottom-8 mb-1 w-48 text-xs text-white bg-gray-800 rounded-md p-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                Hubungi Administrator Jika Anda Tidak mengetahui Token
-              </span>
-            </span></label>
-          <input type="text" name="token" id="token"
-            class="{{ $errors->has('token') ? 'border-red-600' : 'border-gray-300' }} w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-primary-500 dark:focus:border-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 rounded-md shadow-sm placeholder:text-xs"
-            placeholder="Token" autocomplete="off">
-          <x-input-error :messages="$errors->get('token')" class="mt-2" />
-        </div>
+      <div class="form-group">
+        <input id="token" type="text" class="form-input {{ $errors->has('token') ? 'error' : '' }}" name="token"
+          value="{{ old('token') }}" required>
+        <label for="token" class="form-label">Token Registrasi</label>
+        <div class="input-hologram"></div>
+        @error('token')
+        <div class="error-message">{{ $message }}</div>
+        @enderror
+        <div class="token-info">Hubungi administrator jika Anda tidak memiliki token</div>
+      </div>
 
-        <div class="mt-4">
-          <x-primary-button
-            class="mt-4 w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
-            {{ __('Register') }}
-          </x-primary-button>
-        </div>
+      <button type="submit" class="cosmic-btn" id="registerBtn">
+        Buat Akun
+        <div class="btn-particles" id="btnParticles"></div>
+      </button>
+    </form>
 
-        <div class="mt-6">
-          <!-- Register Link -->
-          <p class="text-center text-sm text-gray-600 dark:text-gray-400 mt-8">
-            Sudah Punya Akun?
-            <a href="{{ route('login') }}"
-              class="font-medium text-primary-600 hover:text-primary-500 dark:text-primary-400">
-              {{ __('Log In') }}
-            </a>
-          </p>
-        </div>
-      </form>
+    <div class="register-link">
+      Sudah punya akun? <a href="{{ route('login') }}">Masuk</a>
     </div>
   </div>
-</x-guest-layout>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const villageSelect = document.getElementById('village_id');
-  const groupSelect = document.getElementById('group_id');
-
-  villageSelect.addEventListener('change', function() {
-    const villageId = this.value;
-
-    // Reset grup dropdown
-    groupSelect.innerHTML = '<option value="">Pilih Kelompok</option>';
-
-    if (villageId) {
-      // Tambahkan loading state
-      groupSelect.disabled = true;
-
-      fetch(`/get-groups/${villageId}`)
-        .then(response => {
-          if (!response.ok) {
-            throw new Error('Network response was not ok');
-          }
-          return response.json();
-        })
-        .then(data => {
-          data.forEach(group => {
-            const option = document.createElement('option');
-            option.value = group.id;
-            option.textContent = group.group;
-            groupSelect.appendChild(option);
-          });
-        })
-        .catch(error => {
-          console.error('Error:', error);
-        })
-        .finally(() => {
-          groupSelect.disabled = false;
-        });
+  <style>
+    .login-header {
+      text-align: center;
+      margin-bottom: 30px;
+      position: relative;
     }
-  });
-});
-</script>
+
+    .login-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-color);
+      text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+      transition: color 0.5s ease, text-shadow 0.5s ease;
+    }
+
+    .day-mode .login-title {
+      text-shadow: 0 0 10px rgba(2, 132, 199, 0.5);
+    }
+
+    .login-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      transition: color 0.5s ease;
+    }
+
+    /* Animated planet icon */
+    .planet-icon {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 15px;
+    }
+
+    .planet-circle {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle at 30% 30%, var(--accent-color), #0d9488);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 15px rgba(100, 255, 218, 0.7);
+      transition: background 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .day-mode .planet-circle {
+      background: radial-gradient(circle at 30% 30%, var(--accent-color), #0369a1);
+      box-shadow: 0 0 15px rgba(2, 132, 199, 0.7);
+    }
+
+    .planet-ring {
+      position: absolute;
+      width: 60px;
+      height: 20px;
+      border: 2px solid rgba(100, 255, 218, 0.5);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotateX(75deg);
+      box-shadow: 0 0 10px rgba(100, 255, 218, 0.3);
+      animation: rotate-ring 10s linear infinite;
+      transition: border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .day-mode .planet-ring {
+      border-color: rgba(2, 132, 199, 0.5);
+      box-shadow: 0 0 10px rgba(2, 132, 199, 0.3);
+    }
+
+    .reduced-animations .planet-ring {
+      animation-duration: 30s;
+    }
+
+    @keyframes rotate-ring {
+      0% {
+        transform: translate(-50%, -50%) rotateX(75deg) rotateZ(0deg);
+      }
+
+      100% {
+        transform: translate(-50%, -50%) rotateX(75deg) rotateZ(360deg);
+      }
+    }
+
+    .mini-moon {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background-color: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+      animation: orbit-moon 5s linear infinite;
+    }
+
+    .day-mode .mini-moon {
+      background-color: #f59e0b;
+      box-shadow: 0 0 5px rgba(245, 158, 11, 0.5);
+    }
+
+    .reduced-animations .mini-moon {
+      animation-duration: 10s;
+    }
+
+    @keyframes orbit-moon {
+      0% {
+        transform: translateX(-50%) rotate(0deg) translateY(-30px) rotate(0deg);
+      }
+
+      100% {
+        transform: translateX(-50%) rotate(360deg) translateY(-30px) rotate(-360deg);
+      }
+    }
+
+    /* Form elements */
+    .form-group {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 16px;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    @media (max-width: 576px) {
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+      }
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 15px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: var(--text-color);
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .day-mode .form-input {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 15px rgba(var(--accent-color), 0.3);
+    }
+
+    .form-input.error {
+      border-color: #ef4444;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+    }
+
+    .form-label {
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      background: var(--card-bg);
+      padding: 0 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus+.form-label {
+      color: var(--accent-color);
+    }
+
+    .error-message {
+      font-size: 12px;
+      color: #ef4444;
+      margin-top: 6px;
+    }
+
+    .token-info {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    /* Holographic effect on input focus */
+    .input-hologram {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(90deg,
+          rgba(100, 255, 218, 0) 0%,
+          rgba(100, 255, 218, 0.1) 25%,
+          rgba(100, 255, 218, 0.1) 75%,
+          rgba(100, 255, 218, 0) 100%);
+      animation: hologram-move 1.5s ease-in-out infinite;
+      transition: opacity 0.3s ease, background 0.5s ease;
+    }
+
+    .reduced-animations .input-hologram {
+      display: none;
+    }
+
+    .day-mode .input-hologram {
+      background: linear-gradient(90deg,
+          rgba(2, 132, 199, 0) 0%,
+          rgba(2, 132, 199, 0.1) 25%,
+          rgba(2, 132, 199, 0.1) 75%,
+          rgba(2, 132, 199, 0) 100%);
+    }
+
+    .form-input:focus~.input-hologram {
+      opacity: 1;
+    }
+
+    @keyframes hologram-move {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    /* Submit button */
+    .cosmic-btn {
+      position: relative;
+      width: 100%;
+      padding: 12px 20px;
+      background: var(--accent-gradient);
+      color: var(--night-bg-from);
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(var(--accent-color), 0.5);
+    }
+
+    .day-mode .cosmic-btn {
+      color: white;
+    }
+
+    .cosmic-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(var(--accent-color), 0.7);
+    }
+
+    .cosmic-btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .btn-particle {
+      position: absolute;
+      display: block;
+      width: 4px;
+      height: 4px;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      animation: particle-fly 0.6s linear forwards;
+      opacity: 0;
+    }
+
+    @keyframes particle-fly {
+      0% {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-40px) scale(0);
+        opacity: 0;
+      }
+    }
+
+    /* Register link */
+    .register-link {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    .register-link a {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 600;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .register-link a::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 1px;
+      bottom: -2px;
+      left: 0;
+      background-color: var(--accent-color);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease, background-color 0.5s ease;
+    }
+
+    .register-link a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  </style>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const villageSelect = document.getElementById('village_id');
+      const groupSelect = document.getElementById('group_id');
+
+      villageSelect.addEventListener('change', function() {
+        const villageId = this.value;
+        groupSelect.innerHTML = '<option value="">Pilih Kelompok</option>';
+
+        if (villageId) {
+          fetch(`/get-groups/${villageId}`)
+            .then(response => response.json())
+            .then(data => {
+              data.forEach(group => {
+                const option = document.createElement('option');
+                option.value = group.id;
+                option.textContent = group.group;
+                groupSelect.appendChild(option);
+              });
+
+              // Restore selected value if exists
+              const oldValue = "{{ old('group_id') }}";
+              if (oldValue) {
+                groupSelect.value = oldValue;
+              }
+            });
+        }
+      });
+
+      // Trigger change event if a value is already selected (for form validation errors)
+      if (villageSelect.value) {
+        villageSelect.dispatchEvent(new Event('change'));
+      }
+    });
+  </script>
+</x-guest-layout>

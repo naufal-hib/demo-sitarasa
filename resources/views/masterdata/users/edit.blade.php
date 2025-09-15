@@ -17,7 +17,9 @@
           <div class="grid gap-6 mb-6 md:grid-cols-2">
             <!-- Name -->
             <div>
-              <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Name</label>
+              <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                Name <span class="text-red-500">*</span>
+              </label>
               <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}"
                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                 required>
@@ -28,8 +30,9 @@
 
             <!-- Username -->
             <div>
-              <label for="username"
-                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Username</label>
+              <label for="username" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                Username <span class="text-red-500">*</span>
+              </label>
               <input type="text" id="username" name="username" value="{{ old('username', $user->username) }}"
                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                 required>
@@ -40,7 +43,9 @@
 
             <!-- Email -->
             <div>
-              <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Email</label>
+              <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                Email <span class="text-red-500">*</span>
+              </label>
               <input type="email" id="email" name="email" value="{{ old('email', $user->email) }}"
                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                 required>
@@ -51,8 +56,9 @@
 
             <!-- Village Selection -->
             <div>
-              <label for="village_id"
-                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Village</label>
+              <label for="village_id" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                Village <span class="text-red-500">*</span>
+              </label>
               <select id="village_id" name="village_id"
                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                 required>
@@ -69,9 +75,11 @@
               @enderror
             </div>
 
-            <!-- Group Selection (will be dynamically updated based on village) -->
+            <!-- Group Selection -->
             <div>
-              <label for="group_id" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Group</label>
+              <label for="group_id" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                Group <span class="text-red-500">*</span>
+              </label>
               <select id="group_id" name="group_id"
                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                 required>
@@ -88,13 +96,38 @@
               @enderror
             </div>
 
-            <!-- Password -->
+            <!-- Role Selection (Single) -->
+            <div class="md:col-span-2">
+              <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                Role <span class="text-red-500">*</span>
+              </label>
+              <div
+                class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg">
+                @foreach($roles as $role)
+                <div class="flex items-center">
+                  <input type="radio" id="role_{{ $role->id }}" name="role" value="{{ $role->id }}"
+                    class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                    {{ old('role', $user->roles->first()->id ?? '') == $role->id ? 'checked' : '' }}>
+                  <label for="role_{{ $role->id }}"
+                    class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300 cursor-pointer">
+                    {{ $role->display_name }}
+                  </label>
+                </div>
+                @endforeach
+              </div>
+              @error('role')
+              <p class="mt-2 text-sm text-red-600 dark:text-red-500">{{ $message }}</p>
+              @enderror
+            </div>
+
+            <!-- Password (Optional) -->
             <div>
               <label for="password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                Password (leave blank to keep current)
+                New Password (leave blank to keep current)
               </label>
               <input type="password" id="password" name="password"
-                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                placeholder="Enter new password">
               @error('password')
               <p class="mt-2 text-sm text-red-600 dark:text-red-500">{{ $message }}</p>
               @enderror
@@ -103,51 +136,45 @@
             <!-- Password Confirmation -->
             <div>
               <label for="password_confirmation" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                Confirm Password
+                Confirm New Password
               </label>
               <input type="password" id="password_confirmation" name="password_confirmation"
-                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                placeholder="Confirm new password">
             </div>
           </div>
 
-          <!-- Roles Selection -->
-          <div class="mb-6">
-            <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Roles</label>
-            <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-              @foreach($roles as $role)
-              <div class="flex items-center">
-                <input type="checkbox" name="roles[]" value="{{ $role->id }}"
-                  class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600"
-                  {{ in_array($role->id, old('roles', $user->roles->pluck('id')->toArray())) ? 'checked' : '' }}>
-                <label class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300">
-                  {{ $role->display_name }}
-                </label>
+          <!-- User Info -->
+          <div class="mb-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+            <h3 class="text-sm font-medium text-gray-900 dark:text-white mb-2">User Information</h3>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Created:</span>
+                <span class="ml-2 text-gray-900 dark:text-white">{{ $user->created_at->format('d M Y H:i') }}</span>
               </div>
-              @endforeach
-            </div>
-            @error('roles')
-            <p class="mt-2 text-sm text-red-600 dark:text-red-500">{{ $message }}</p>
-            @enderror
-          </div>
-
-          <!-- Additional Permissions -->
-          <div class="mb-6">
-            <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Additional Permissions</label>
-            <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-              @foreach($permissions as $permission)
-              <div class="flex items-center">
-                <input type="checkbox" name="permissions[]" value="{{ $permission->id }}"
-                  class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600"
-                  {{ in_array($permission->id, old('permissions', $user->permissions->pluck('id')->toArray())) ? 'checked' : '' }}>
-                <label class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300">
-                  {{ $permission->display_name }}
-                </label>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Last Updated:</span>
+                <span class="ml-2 text-gray-900 dark:text-white">{{ $user->updated_at->format('d M Y H:i') }}</span>
               </div>
-              @endforeach
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Email Verified:</span>
+                <span class="ml-2">
+                  @if($user->hasVerifiedEmail())
+                  <span class="text-green-600 dark:text-green-400">
+                    <i class="fas fa-check-circle"></i> Yes
+                  </span>
+                  @else
+                  <span class="text-red-600 dark:text-red-400">
+                    <i class="fas fa-times-circle"></i> No
+                  </span>
+                  @endif
+                </span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Avatar ID:</span>
+                <span class="ml-2 text-gray-900 dark:text-white">{{ $user->avatar_id ?? 'Default' }}</span>
+              </div>
             </div>
-            @error('permissions')
-            <p class="mt-2 text-sm text-red-600 dark:text-red-500">{{ $message }}</p>
-            @enderror
           </div>
 
           <!-- Action Buttons -->
@@ -167,7 +194,6 @@
   </div>
 </x-apps>
 
-
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     const villageSelect = document.getElementById('village_id');
@@ -176,24 +202,23 @@
 
     function updateGroupOptions() {
       const selectedVillage = villageSelect.value;
+      const currentGroupId = '{{ $user->group_id }}';
 
       // Reset group options
       groupSelect.innerHTML = '<option value="">Select Group</option>';
 
       // Filter and add relevant group options
       groupOptions.forEach(option => {
-        if (!selectedVillage || option.dataset.village === selectedVillage) {
+        if (option.value && (!selectedVillage || option.dataset.village === selectedVillage)) {
           groupSelect.appendChild(option.cloneNode(true));
         }
       });
 
       // If editing and group was previously selected, try to reselect it
-      var groupId = '{{ $user->group_id }}';
-      const currentGroup = groupId;
-      if (currentGroup) {
-        const groupOption = Array.from(groupSelect.options).find(option => option.value === currentGroup);
+      if (currentGroupId) {
+        const groupOption = Array.from(groupSelect.options).find(option => option.value === currentGroupId);
         if (groupOption && groupOption.dataset.village === selectedVillage) {
-          groupSelect.value = currentGroup;
+          groupSelect.value = currentGroupId;
         }
       }
     }
@@ -203,5 +228,20 @@
 
     // Initial setup
     updateGroupOptions();
+
+    // Password validation
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('password_confirmation');
+
+    function validatePasswords() {
+      if (passwordInput.value && passwordInput.value !== confirmInput.value) {
+        confirmInput.setCustomValidity('Passwords do not match');
+      } else {
+        confirmInput.setCustomValidity('');
+      }
+    }
+
+    passwordInput.addEventListener('change', validatePasswords);
+    confirmInput.addEventListener('input', validatePasswords);
   });
 </script>

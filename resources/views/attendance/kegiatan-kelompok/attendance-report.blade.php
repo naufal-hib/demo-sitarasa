@@ -3,56 +3,56 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-  <title>Laporan Absensi Kegiatan Kelompok</title>
+  <title>Laporan Presensi Kegiatan Kelompok</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      padding: 20px;
-    }
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+  }
 
-    .header {
-      text-align: center;
-      margin-bottom: 30px;
-    }
+  .header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
 
-    .header h2 {
-      margin-bottom: 10px;
-    }
+  .header h2 {
+    margin-bottom: 10px;
+  }
 
-    .section-header {
-      margin-top: 30px;
-      margin-bottom: 15px;
-      font-size: 18px;
-      font-weight: bold;
-    }
+  .section-header {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: bold;
+  }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-      margin-bottom: 20px;
-    }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
 
-    th,
-    td {
-      border: 1px solid #000;
-      padding: 8px;
-      text-align: left;
-    }
+  th,
+  td {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: left;
+  }
 
-    th {
-      background-color: #f0f0f0;
-    }
+  th {
+    background-color: #f0f0f0;
+  }
 
-    .footer {
-      margin-top: 30px;
-      text-align: right;
-      font-style: italic;
-    }
+  .footer {
+    margin-top: 30px;
+    text-align: right;
+    font-style: italic;
+  }
 
-    .page-break {
-      page-break-before: always;
-    }
+  .page-break {
+    page-break-before: always;
+  }
   </style>
 </head>
 

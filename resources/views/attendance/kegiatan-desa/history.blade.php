@@ -42,7 +42,7 @@
 
           <div class="flex justify-between items-center pt-2 border-t dark:border-gray-700">
             <div class="flex space-x-2">
-              <x-secondary-tag-a href="{{ route('attendance.keg-daerah.show', $session->id) }}"
+              <x-secondary-tag-a href="{{ route('attendance.keg-desa.show', $session->id) }}"
                 class="inline-flex items-center px-3 py-1 text-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
                   <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
@@ -52,7 +52,7 @@
                 </svg>
                 Detail
               </x-secondary-tag-a>
-              <x-secondary-tag-a href="{{ route('attendance.keg-daerah.pdf', $session->id) }}"
+              <x-secondary-tag-a href="{{ route('attendance.keg-desa.pdf', $session->id) }}"
                 class="inline-flex items-center px-3 py-1 text-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
                   <path fill-rule="evenodd"
@@ -90,7 +90,7 @@
     <div class="bg-white dark:bg-gray-800 rounded-lg p-6 w-96">
       <h2 class="text-lg font-semibold mb-4 text-red-600">Konfirmasi Penghapusan</h2>
       <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
-        Apakah Anda yakin ingin menghapus kegiatan ini? Semua absensi yang terkait akan dihapus
+        Apakah Anda yakin ingin menghapus kegiatan ini? Semua presensi yang terkait akan dihapus
         <strong>PERMANEN</strong>.
       </p>
       <div class="mb-4">
@@ -113,60 +113,60 @@
 </x-apps>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const deleteButtons = document.querySelectorAll('.delete-session-btn');
-    const modal = document.getElementById('deleteConfirmModal');
-    const confirmText = document.getElementById('confirmText');
-    const confirmDeleteBtn = document.getElementById('confirmDelete');
-    const cancelDeleteBtn = document.getElementById('cancelDelete');
-    let currentSessionId = null;
+document.addEventListener('DOMContentLoaded', function() {
+  const deleteButtons = document.querySelectorAll('.delete-session-btn');
+  const modal = document.getElementById('deleteConfirmModal');
+  const confirmText = document.getElementById('confirmText');
+  const confirmDeleteBtn = document.getElementById('confirmDelete');
+  const cancelDeleteBtn = document.getElementById('cancelDelete');
+  let currentSessionId = null;
 
-    deleteButtons.forEach(btn => {
-      btn.addEventListener('click', function() {
-        currentSessionId = this.getAttribute('data-session-id');
-        modal.classList.remove('hidden');
-        confirmText.value = '';
-        confirmDeleteBtn.disabled = true;
-        confirmDeleteBtn.classList.add('opacity-50', 'cursor-not-allowed');
-      });
-    });
-
-    confirmText.addEventListener('input', function() {
-      if (this.value.trim() === 'YAKIN HAPUS') {
-        confirmDeleteBtn.disabled = false;
-        confirmDeleteBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-      } else {
-        confirmDeleteBtn.disabled = true;
-        confirmDeleteBtn.classList.add('opacity-50', 'cursor-not-allowed');
-      }
-    });
-
-    confirmDeleteBtn.addEventListener('click', function() {
-      if (currentSessionId) {
-        fetch(`/attendance/kegiatan-desa/destroy/${currentSessionId}`, {
-            method: 'DELETE',
-            headers: {
-              'X-CSRF-TOKEN': '{{ csrf_token() }}',
-              'Accept': 'application/json'
-            }
-          })
-          .then(response => response.json())
-          .then(data => {
-            if (data.success) {
-              window.location.reload();
-            } else {
-              alert(data.message || 'Gagal menghapus kegiatan');
-            }
-          })
-          .catch(error => {
-            console.error('Error:', error);
-            alert('Terjadi kesalahan saat menghapus kegiatan');
-          });
-      }
-    });
-
-    cancelDeleteBtn.addEventListener('click', function() {
-      modal.classList.add('hidden');
+  deleteButtons.forEach(btn => {
+    btn.addEventListener('click', function() {
+      currentSessionId = this.getAttribute('data-session-id');
+      modal.classList.remove('hidden');
+      confirmText.value = '';
+      confirmDeleteBtn.disabled = true;
+      confirmDeleteBtn.classList.add('opacity-50', 'cursor-not-allowed');
     });
   });
+
+  confirmText.addEventListener('input', function() {
+    if (this.value.trim() === 'YAKIN HAPUS') {
+      confirmDeleteBtn.disabled = false;
+      confirmDeleteBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+    } else {
+      confirmDeleteBtn.disabled = true;
+      confirmDeleteBtn.classList.add('opacity-50', 'cursor-not-allowed');
+    }
+  });
+
+  confirmDeleteBtn.addEventListener('click', function() {
+    if (currentSessionId) {
+      fetch(`/attendance/kegiatan-desa/destroy/${currentSessionId}`, {
+          method: 'DELETE',
+          headers: {
+            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+            'Accept': 'application/json'
+          }
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            window.location.reload();
+          } else {
+            alert(data.message || 'Gagal menghapus kegiatan');
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          alert('Terjadi kesalahan saat menghapus kegiatan');
+        });
+    }
+  });
+
+  cancelDeleteBtn.addEventListener('click', function() {
+    modal.classList.add('hidden');
+  });
+});
 </script>

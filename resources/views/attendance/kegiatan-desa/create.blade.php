@@ -11,8 +11,27 @@
           @csrf
           <div class="grid gap-6 mb-6 md:grid-cols-1">
             <input type="text" name="level" value="desa" hidden>
+
+            <!-- Modified Village Selection -->
+            @php
+            $user = Auth::user();
+            $isAdminDesa = $user->roles->pluck('name')->contains('admindesa');
+            $isSuperAdmin = $user->roles->pluck('name')->contains('superadmin');
+            @endphp
+
             <div>
               <label for="village_id" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Desa</label>
+              @if($isAdminDesa && !$isSuperAdmin)
+              <!-- For Admin Desa: Show readonly input with their village -->
+              <input type="hidden" name="village_id" value="{{ $user->village_id }}">
+              <input type="text"
+                class="bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-600 dark:border-gray-600 dark:text-gray-300 cursor-not-allowed"
+                value="{{ $user->village->village }}" readonly disabled>
+              <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                <i class="fas fa-info-circle"></i> Desa otomatis sesuai dengan desa Anda
+              </p>
+              @else
+              <!-- For Superadmin: Show dropdown -->
               <select id="village_id" name="village_id"
                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                 required>
@@ -21,7 +40,9 @@
                 <option value="{{ $village->id }}">{{ $village->village }}</option>
                 @endforeach
               </select>
+              @endif
             </div>
+
             <div>
               <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Nama
                 Kegiatan</label>

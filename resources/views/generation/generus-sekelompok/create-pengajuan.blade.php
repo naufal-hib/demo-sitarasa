@@ -7,7 +7,7 @@
             Tambah Data Generus
           </h3>
         </div>
-        <form id="createForm" method="POST" action="{{  route('generations.store.pengajuan-desa') }}">
+        <form id="createForm" method="POST" action="{{  route('generations.store.pengajuan-kelompok') }}">
           @csrf
           <input type="hidden" name="jenis_pengajuan" value="Tambah Generus">
           <div class="grid gap-6 mb-6 md:grid-cols-2">
